@@ -26,8 +26,28 @@ jobs:
       - name: Install dependensi
         run: npm install
 
+      - name: Siapkan folder www
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          if [ -d assets ]; then cp -r assets www/assets; fi
+          if [ -f sw.js ]; then cp sw.js www/sw.js; fi
+          ls -la www
+          test -f www/index.html
+
       - name: Tambah platform Android
         run: npx cap add android
+
+      - name: Siapkan folder www sebelum sync
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          if [ -d assets ]; then cp -r assets www/assets; fi
+          if [ -f sw.js ]; then cp sw.js www/sw.js; fi
+          ls -la www
+          test -f www/index.html
+          echo "Folder www siap untuk sync:"
+          ls -lh www/index.html
 
       - name: Sync web ke Android
         run: npx cap sync android
